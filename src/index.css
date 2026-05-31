@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes:wght@400&family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Italianno&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Midnight Royal — wedding invitation design system. HSL only. */
+
+@layer base {
+  :root {
+    /* Deep midnight purples + champagne gold */
+    --background: 260 45% 8%;
+    --foreground: 42 55% 88%;
+
+    --midnight-deep: 258 50% 6%;
+    --midnight: 260 45% 12%;
+    --midnight-soft: 262 38% 18%;
+    --royal: 265 55% 25%;
+    --royal-glow: 270 60% 35%;
+
+    --gold: 42 65% 65%;
+    --gold-bright: 45 80% 72%;
+    --gold-soft: 40 35% 55%;
+    --champagne: 38 45% 80%;
+
+    --card: 260 42% 11%;
+    --card-foreground: 42 55% 88%;
+
+    --popover: 260 45% 10%;
+    --popover-foreground: 42 55% 88%;
+
+    --primary: 42 65% 65%;
+    --primary-foreground: 260 50% 8%;
+
+    --secondary: 262 38% 18%;
+    --secondary-foreground: 42 55% 88%;
+
+    --muted: 260 30% 16%;
+    --muted-foreground: 42 25% 70%;
+
+    --accent: 270 60% 35%;
+    --accent-foreground: 42 65% 88%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 42 55% 95%;
+
+    --border: 265 30% 22%;
+    --input: 265 30% 18%;
+    --ring: 42 65% 65%;
+
+    --radius: 0.5rem;
+
+    --gradient-doors: linear-gradient(135deg, hsl(258 50% 9%) 0%, hsl(265 55% 18%) 50%, hsl(258 50% 9%) 100%);
+    --gradient-royal: radial-gradient(ellipse at center, hsl(270 60% 22%) 0%, hsl(258 55% 8%) 70%);
+    --gradient-gold: linear-gradient(135deg, hsl(45 80% 72%), hsl(38 55% 55%));
+    --shadow-royal: 0 30px 80px -20px hsl(270 80% 15% / 0.8);
+    --shadow-glow: 0 0 60px hsl(42 65% 65% / 0.25);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cormorant Garamond', serif;
+    font-feature-settings: "liga", "dlig";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Cinzel', serif; letter-spacing: 0.12em; line-height: 1.1; }
+  .font-script { font-family: 'Italianno', cursive; line-height: 1.05; }
+  .font-names { font-family: 'Allura', cursive; font-weight: 400; letter-spacing: 0.03em; line-height: 1.05; }
+  .font-serif-elegant { font-family: 'Cormorant Garamond', serif; }
+  .font-playfair { font-family: 'Playfair Display', serif; letter-spacing: 0.05em; line-height: 1.05; }
+  
+  .text-gold { color: hsl(var(--gold)); }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-royal { box-shadow: var(--shadow-royal); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .bg-midnight { background-color: hsl(var(--midnight)); }
+  .bg-midnight-deep { background-color: hsl(var(--midnight-deep)); }
+  .border-gold { border-color: hsl(var(--gold) / 0.4); }
+
+  /* Glassmorphism utilities */
+  .glass {
+    backdrop-filter: blur(10px);
+    background: rgba(232, 200, 130, 0.05);
+    border: 1px solid rgba(232, 200, 130, 0.1);
+  }
+
+  .glass-premium {
+    backdrop-filter: blur(16px) brightness(1.1);
+    background: rgba(42, 30, 90, 0.4);
+    border: 1px solid rgba(232, 200, 130, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Premium shadows */
+  .shadow-premium {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+
+  .shadow-premium-lg {
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+  }
+
+  .shadow-gold-glow {
+    box-shadow: 0 0 30px rgba(232, 200, 130, 0.3), inset 0 0 30px rgba(232, 200, 130, 0.1);
+  }
+
+  /* Radial gradient utilities */
+  .bg-radial-gradient {
+    background: radial-gradient(var(--gradient-stops, ellipse at center, transparent 0%, rgba(0,0,0,0.5) 100%));
+  }
+
+  /* Smooth animations */
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  .animate-shimmer { animation: shimmer 3s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  .animate-twinkle { animation: twinkle 4s ease-in-out infinite; }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-slide-in-up { animation: slideInUp 0.6s ease-out forwards; }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(232, 200, 130, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(232, 200, 130, 0.8); }
+  }
+  .animate-glow { animation: glow 3s ease-in-out infinite; }
+}
+
